@@ -1324,6 +1324,24 @@
       .project-columns { grid-template-columns: 1fr; }
       .project-brief-head { flex-direction: column; }
     }
+
+    #topicHome {margin-bottom:24px; padding:clamp(14px,2vw,26px)}
+    #topicHome .research-head {margin-bottom:16px}
+    #topicBoard {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .track {background:#0d1b28;border:1px solid var(--line-strong);border-top:3px solid var(--tone);border-radius:16px;padding:17px;display:flex;flex-direction:column}
+    .track header,.track button{display:flex;align-items:center;justify-content:space-between;gap:7px}
+    .track h3{margin:0;color:var(--tone);font-size:18px}
+    .track p{color:#abc0c6;line-height:1.6;font-size:13px;margin:8px 0}
+    .track output,.track small{font-variant-numeric:tabular-nums;color:#aec2cb;white-space:nowrap;font-size:13px}
+    .track progress{display:block;border:0;width:100%;height:5px;accent-color:var(--tone);margin:3px 0 10px;border-radius:8px;overflow:hidden;background:#263846}
+    .track progress::-webkit-progress-bar{background:#263846}
+    .track progress::-webkit-progress-value{background:var(--tone)}
+    .track button{width:100%;min-height:44px;padding:9px 6px;color:var(--text);border:0;background:transparent;border-bottom:1px solid var(--line);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+    .track button:hover,.track button:focus-visible{background:#1b3444;color:var(--tone)}
+    .track button.complete small{color:var(--green)}
+    .track .advance{color:var(--tone);border:0;padding-top:14px;margin-top:auto;font-weight:600}
+    #weekFold > summary{cursor:pointer;font-size:16px;font-weight:600;margin-bottom:12px;color:var(--cyan)}
+    @media(max-width:900px){#topicBoard{grid-template-columns:1fr}.track{padding:14px}}
   </style>
 </head>
 <body>
@@ -1345,19 +1363,55 @@
       </div>
     </header>
 
+    <section class="research-shell" id="topicHome" aria-labelledby="topicTitle">
+      <div class="research-head"><div><h2 id="topicTitle">UE-Agent 学习地图</h2>
+      <p>按专题学习，或展开下方的 11 周计划。两种视图共用同一份勾选记录。</p></div>
+      <output class="research-date" id="topicTotal" aria-live="polite"></output></div>
+      <div id="topicBoard"></div>
+    </section>
     <div class="dashboard-layout">
       <main class="dashboard-main">
         <section id="dashboardView">
+          <details id="weekFold"><summary>按周学习 · 11 周完整计划与原有入口</summary>
+          <section class="research-shell" style="margin-bottom:24px" aria-labelledby="studioTitle">
+            <div class="research-head">
+              <div>
+                <h2 id="studioTitle">AgentGraph Studio · 2027 年 3 月投递计划</h2>
+                <p>12 月 16 日起 · 11 周 ｜ 让 Agent 根据自然语言需求生成或修改 UE 5.6 的 C++ 玩法代码，完成编译、蓝图装配和场景配置。首个验收案例是点击 Play 就能控制的第一人称角色。</p>
+                <p>从 P01 和 A01 开始。每周先看 P 任务，再结合当周模块实现。按编号索取本节代码、文件位置、语法拆解和测试步骤。动手复现后，在日历记下证据和疑问，再勾选任务。</p>
+              </div>
+              <output class="research-date" id="studioProgress" aria-live="polite"></output>
+            </div>
+            <button type="button" class="ghost-button" id="playableNext" style="white-space:normal;height:auto;min-height:40px"></button>
+            <details style="margin:12px 0 20px">
+              <summary style="cursor:pointer">C++、蓝图和世界场景各做什么</summary>
+              <p>C++ 实现角色输入、移动、镜头、跳跃和后续玩法。保留现有 HTTP 通信与动作队列作为运行时能力，正常键鼠操作无需等待模型。 </p>
+              <p>蓝图继承编译后的 C++ 类，装配资源、配置输入和默认参数。编辑器工具在目标地图放置实例、配置玩家控制并保存关卡。源码构建失败就暂停资产写入。</p>
+              <p>先手工完成可玩基准，再让 Agent 从干净副本复现。优先交付源码预览与构建、蓝图和关卡装配、Play 验收及失败恢复。触发区用作回归样例，时间不足时延后扩展连线与自动修复。</p>
+            </details>
+            <div style="margin:14px 0;padding:14px;border:1px solid #86bdb2;border-radius:14px">
+              <strong>2028 届 · 王牌竞速客户端一面复盘</strong>
+              <p>每周 90 分钟，分三次练习。先闭卷讲 90 秒，再核对原理、举例和代价。隔天和一周后各抽背一次，错题记入日历。每周末尾的 I 编号可单独勾选。</p>
+              <button type="button" class="ghost-button" id="interviewNext" style="white-space:normal;height:auto;min-height:40px"></button>
+            </div>
+            <div style="margin:14px 0;padding:14px;border:1px solid #86bdb2;border-radius:14px">
+              <strong>UE-Agent 底层原理与优化 · 跟着项目练</strong>
+              <p>每周末尾增加两项 U 任务。做完标注的主线任务后，先闭卷讲原理（20 分钟），再用同一份代码或日志验证优化（35 分钟）。在日历留下数据、代价和一个未解决的问题。</p>
+              <button type="button" class="ghost-button" id="ueAgentNext" style="white-space:normal;height:auto;min-height:40px"></button>
+            </div>
+            <div class="module-grid" id="studioGrid"></div>
+          </section>
+          </details>
           <section class="research-shell" id="npcRoadmap" aria-labelledby="npcTitle" style="margin-bottom:24px">
             <div class="research-head">
               <div>
                 <h2 id="npcTitle">UE5 智能 NPC 实战路线</h2>
                 <p>毕业验收：在 UE 输入「向前走 300 厘米，然后跳一下」，角色按顺序执行，界面显示 UE 返回的真实结果。</p>
-                <p>学习清单在 <code>D:\Person\Agent_UE</code>。已验证的 Python 练习在 <code>C:\Users\Admin\Desktop\UE-Agent-Learning\main.py</code>，用 OpenAI Python SDK 调用 DeepSeek。Agent_UE 目录目前没有 .uproject 文件，UE 实战从已有 Unreal 工程或新建第三人称工程开始。</p>
+                <p>基础路线保留供复习。现有 UE 5.6 工程在 <code>D:/Person/Agent_UE/AgentTest/AgentTest.uproject</code>。</p>
               </div>
               <output class="research-date" id="npcProgress" aria-live="polite"></output>
             </div>
-            <p><strong>现在开始</strong> · 在 Rider 打开 Python 练习目录，先做 3.1。每项在达到「验收」后勾选，进度保存在当前浏览器。</p>
+            <p><strong>基础复习</strong> · 可按需回看 Python 和蓝图练习。每项在达到「验收」后勾选，进度保存在当前浏览器。</p>
             <div id="npcTasks"></div>
           </section>
           <script>
@@ -1442,7 +1496,7 @@
               <h1>先对齐岗位，<br>再学<span>能落地的能力</span></h1>
               <p class="hero-text">
                 已对照腾讯、完美世界、网易、米哈游、字节跳动、莉莉丝、鹰角与叠纸的公开校招方向和岗位要求。
-                所有学习任务都落到 <strong>E:\Game(UE)\Online-game</strong>：局域网 FPS、Editor 工具链、Agent Bridge、自动联机测试与安全闭环。
+                原联机路线对应 <strong>E:\Game(UE)\Online-game</strong>：局域网 FPS、Editor 工具链、Agent Bridge、自动联机测试与安全闭环。
               </p>
               <div class="hero-actions">
                 <button class="primary-button" id="resumeLearning" type="button">继续下一项</button>
@@ -1591,6 +1645,7 @@
   </div>
 
   <script src="online-game-learning-data.js"></script>
+  <script src="agent-studio-roadmap.js"></script>
   <script>
     const legacyModules = [
       {
@@ -1929,12 +1984,67 @@
         String(left.index).localeCompare(String(right.index))
       )
       .map((module, index) => ({ ...module, index: String(index).padStart(2, "0") }));
+    const studioModules = window.AGENT_STUDIO_MODULES || [];
+    modules.unshift(...studioModules);
     const companies = careerData.companies;
     const priorities = careerData.priorities;
     const allLessons = modules.flatMap((module) =>
       module.groups.flatMap((group) => group.lessons.map((lesson) => ({ ...lesson, moduleId: module.id })))
     );
     const lessonIndex = new Map(allLessons.map((lesson) => [lesson.id, lesson]));
+    const topicViews = new Map();
+    const topicHome = document.getElementById("topicHome");
+    const byCode = new Map(studioModules.flatMap(lessonsForModule).map(l=>[l.title.split("　")[0],l]));
+    const tracks = (window.STUDIO_TOPICS || []).map(([key,label,description,accent,rows])=>{
+      const views = rows.map(([title,codes,question,analysis,step,check],i)=>{
+        const id = "topic-"+key+"-"+(i+1);
+        const lessons = codes.split(" ").map(c=>byCode.get(c));
+        const view = {id,topic:true,studio:true,label,title,index:String(i+1).padStart(2,"0"),accent,
+          description:question,project:analysis,projectUrl:"file:///D:/Person/Agent_UE/",
+          goals:[question],steps:[step],acceptance:[check],
+          groups:[{title:"专题任务",description:"勾选后同步更新周计划和学习日历。",lessons}]};
+        topicViews.set(id,view);
+        return view;
+      });
+      return {key,label,description,accent,views,lessons:views.flatMap(lessonsForModule)};
+    });
+    function findView(id){return topicViews.get(id) || modules.find(m=>m.id===id)}
+    const board=document.getElementById("topicBoard");
+    board.innerHTML=tracks.map(t=>`<section class="track" style="--tone:${t.accent}">
+      <header><h3>${t.label}</h3><output id="count-${t.key}"></output></header>
+      <p>${t.description}</p><progress id="bar-${t.key}" max="${t.lessons.length}" aria-label="${t.label}进度"></progress>
+      ${t.views.map(v=>`<button type="button" data-view="${v.id}"><span>${v.title}</span><small></small></button>`).join("")}
+      <button type="button" class="advance" data-next="${t.key}"></button></section>`).join("");
+    board.addEventListener("click",e=>{
+      const button=e.target.closest("button");
+      if(!button)return;
+      if(button.dataset.view){openModule(button.dataset.view);return}
+      const track=tracks.find(t=>t.key===button.dataset.next);
+      const item=track.lessons.find(l=>!progress[l.id]) || track.lessons[0];
+      openModule(track.views.find(v=>lessonsForModule(v).includes(item)).id);
+      const row=moduleView.querySelector('[data-lesson="'+item.id+'"]');
+      row.focus({preventScroll:true});
+      row.scrollIntoView({block:"center",behavior:"instant"});
+    });
+    function updateTopics(){
+      topicHome.hidden=!!currentModuleId || !tracks.length;
+      let total=0,done=0;
+      for(const t of tracks){
+        const n=t.lessons.filter(l=>progress[l.id]).length;
+        total+=t.lessons.length;done+=n;
+        document.getElementById("count-"+t.key).textContent=n+" / "+t.lessons.length;
+        document.getElementById("bar-"+t.key).value=n;
+        for(const v of t.views){
+          const b=board.querySelector('[data-view="'+v.id+'"]');
+          const count=completedForModule(v),size=lessonsForModule(v).length;
+          b.querySelector("small").textContent=count+" / "+size;
+          b.classList.toggle("complete",count===size);
+        }
+        const next=t.lessons.find(l=>!progress[l.id]);
+        board.querySelector('[data-next="'+t.key+'"]').textContent=next ? "继续学习　"+next.title.split("　")[0]+" →" : "全部完成 · 回顾 →";
+      }
+      document.getElementById("topicTotal").textContent="已完成 "+done+" / "+total;
+    }
     const totalMinutes = allLessons.reduce((sum, lesson) => sum + lesson.minutes, 0);
     const PROGRESS_KEY = "ue-agent-bridge-progress-v2";
     const CALENDAR_KEY = "ue-agent-bridge-calendar-v2";
@@ -2111,7 +2221,7 @@
     }
 
     function renderModuleGrid() {
-      moduleGrid.innerHTML = modules.map((module) => {
+      const cards = list => list.map((module) => {
         const lessons = lessonsForModule(module);
         const done = completedForModule(module);
         const percent = Math.round(done / lessons.length * 100);
@@ -2131,9 +2241,52 @@
           </article>
         `;
       }).join("");
+      moduleGrid.innerHTML = cards(modules.filter(m => !m.studio));
+      document.getElementById("studioGrid").innerHTML = cards(studioModules);
     }
 
     function updateDashboardStats() {
+      updateTopics();
+      const studioLessons = studioModules.flatMap(lessonsForModule).filter(l=>!l.interview && !l.ueAgent && !l.playable);
+      const product = allLessons.filter(l=>l.playable);
+      const upcoming = product.find(l=>!progress[l.id]);
+      const playButton = document.getElementById("playableNext");
+      playButton.textContent = "可玩功能交付 " + product.filter(l=>progress[l.id]).length + "/" + product.length + (upcoming ? " · " + upcoming.title : " · 已完成，回看首周");
+      playButton.onclick = () => {
+        const lesson = upcoming || product[0];
+        if (!lesson) return;
+        openModule(lesson.moduleId);
+        const row = document.querySelector('[data-lesson="'+lesson.id+'"]');
+        row.focus({preventScroll:true});
+        row.scrollIntoView({block:"center",behavior:"instant"});
+      };
+      const practice = allLessons.filter(l=>l.ueAgent);
+      const first = practice.find(l=>!progress[l.id]);
+      const jump = document.getElementById("ueAgentNext");
+      jump.textContent = "UE-Agent " + practice.filter(l=>progress[l.id]).length + "/" + practice.length + (first ? " · 下一题  " + first.title : " · 已完成，回顾首周");
+      jump.onclick = () => {
+        const lesson = first || practice[0];
+        if (!lesson) return;
+        openModule(lesson.moduleId);
+        const row = document.querySelector('[data-lesson="'+lesson.id+'"]');
+        row.focus({preventScroll:true});
+        row.scrollIntoView({block:"center",behavior:"instant"});
+      };
+      const drills = allLessons.filter(l=>l.interview);
+      const next = drills.find(l=>!progress[l.id]);
+      const prompt = document.getElementById("interviewNext");
+      prompt.textContent = "面试训练 " + drills.filter(l=>progress[l.id]).length + "/" + drills.length + (next ? " · 下一题  " + next.title : " · 已完成，回顾首周");
+      prompt.onclick = () => {
+        const lesson = next || drills[0];
+        if (!lesson) return;
+        openModule(lesson.moduleId);
+        const row = document.querySelector('[data-lesson="'+lesson.id+'"]');
+        row.focus({preventScroll:true});
+        row.scrollIntoView({block:"center",behavior:"instant"});
+      };
+      document.getElementById("studioProgress").textContent = studioLessons.length
+        ? "工程基础 " + studioLessons.filter(l => progress[l.id]).length + " / " + studioLessons.length
+        : "请检查 agent-studio-roadmap.js";
       const done = completedCount();
       const percent = Math.round(done / allLessons.length * 100);
       headerProgress.textContent = `${done} / ${allLessons.length}`;
@@ -2159,7 +2312,7 @@
       });
 
       if (currentModuleId) {
-        const module = modules.find((item) => item.id === currentModuleId);
+        const module = findView(currentModuleId);
         const moduleDone = completedForModule(module);
         const moduleLessons = lessonsForModule(module);
         const moduleProgress = document.getElementById("moduleProgressCopy");
@@ -2185,7 +2338,7 @@
     let currentModuleId = null;
 
     function openModule(moduleId, pushState = true) {
-      const module = modules.find((item) => item.id === moduleId);
+      const module = findView(moduleId);
       if (!module) return;
       currentModuleId = moduleId;
       const lessons = lessonsForModule(module);
@@ -2208,10 +2361,10 @@
         <section class="project-brief" style="--accent:${module.accent}">
           <div class="project-brief-head">
             <div>
-              <h2>在 Online-game 中实现什么</h2>
+              <h2>${module.topic ? "问题分析" : module.studio ? "本阶段交付目标" : "在 Online-game 中实现什么"}</h2>
               <p>${module.project || "把本模块知识实现为一个可运行、可验证的功能，并留下日志、截图或测试报告。"}</p>
             </div>
-            <a class="project-open" href="${careerData.projectUrl || "file:///E:/Game%28UE%29/Online-game/"}" target="_blank" rel="noopener noreferrer">打开工程目录 ↗</a>
+            <a class="project-open" href="${module.projectUrl || careerData.projectUrl || "file:///E:/Game%28UE%29/Online-game/"}" target="_blank" rel="noopener noreferrer">打开工程目录 ↗</a>
           </div>
           <div class="project-paths">
             ${(module.paths || []).map((path) => `<code class="project-path">${path}</code>`).join("")}
@@ -2294,12 +2447,13 @@
           <span class="lesson-time">${formatDuration(lesson.minutes)}</span>
           <span class="resource-links">${links.length
             ? links.map((link) => `<a class="resource-link" href="${link.url}" target="_blank" rel="noopener noreferrer">${link.label} ↗</a>`).join("")
-            : `<span class="lesson-links-note">无现成链接 · 按上方自编步骤执行</span>`}</span>
+            : `<span class="lesson-links-note">${lesson.interview ? "面试复盘 · 闭卷口述" : "无现成链接 · 按上方自编步骤执行"}</span>`}</span>
         </article>
       `;
     }
 
     function showDashboard() {
+      if (currentModuleId?.startsWith("studio-")) document.getElementById("weekFold").open = true;
       currentModuleId = null;
       moduleView.hidden = true;
       dashboardView.hidden = false;
@@ -2529,16 +2683,18 @@
     document.getElementById("calendarJump").addEventListener("click", () => {
       document.getElementById("calendarPanel").scrollIntoView({ behavior: "smooth", block: "start" });
     });
-    moduleGrid.addEventListener("click", (event) => {
+    for (const grid of [moduleGrid, document.getElementById("studioGrid")]) {
+    grid.addEventListener("click", (event) => {
       const card = event.target.closest("[data-module]");
       if (card) openModule(card.dataset.module);
     });
-    moduleGrid.addEventListener("keydown", (event) => {
+    grid.addEventListener("keydown", (event) => {
       const card = event.target.closest("[data-module]");
       if (!card || (event.key !== "Enter" && event.key !== " ")) return;
       event.preventDefault();
       openModule(card.dataset.module);
     });
+    }
     priorityGrid.addEventListener("click", (event) => {
       const card = event.target.closest("[data-priority-module]");
       if (card) openModule(card.dataset.priorityModule);
@@ -2597,7 +2753,7 @@
     });
     window.addEventListener("popstate", () => {
       const moduleId = location.hash.slice(1);
-      if (modules.some((module) => module.id === moduleId)) openModule(moduleId, false);
+      if (findView(moduleId)) openModule(moduleId, false);
       else showDashboard();
     });
 
@@ -2607,7 +2763,7 @@
     renderCalendar();
     renderDayDetails();
     const initialModuleId = location.hash.slice(1);
-    if (modules.some((module) => module.id === initialModuleId)) openModule(initialModuleId, false);
+    if (findView(initialModuleId)) openModule(initialModuleId, false);
   </script>
 </body>
 </html>
